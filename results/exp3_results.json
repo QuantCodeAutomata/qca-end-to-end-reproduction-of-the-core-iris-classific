@@ -1,0 +1,197 @@
+{
+  "test_results": [
+    {
+      "test": "standardization",
+      "input_shape": [
+        100,
+        4
+      ],
+      "train_shape": [
+        80,
+        4
+      ],
+      "test_shape": [
+        20,
+        4
+      ],
+      "train_feature_means": [
+        1.0824674490095276e-16,
+        6.661338147750939e-17,
+        1.9428902930940238e-17,
+        -2.4841240175987876e-16
+      ],
+      "train_feature_stds": [
+        1.0,
+        1.0000000000000002,
+        1.0,
+        1.0
+      ],
+      "leakage_check": "scaler fitted on X_train only",
+      "status": "PASS"
+    },
+    {
+      "test": "normalization",
+      "norm_used": "l2",
+      "input_shape": [
+        50,
+        6
+      ],
+      "output_shape": [
+        50,
+        6
+      ],
+      "row_norm_min": 0.9999999999999999,
+      "row_norm_max": 1.0000000000000002,
+      "row_norm_mean": 1.0,
+      "status": "PASS"
+    },
+    {
+      "test": "binarization",
+      "threshold": 0.5,
+      "threshold_provenance": "inferred (OCR source ambiguous: '0.92(52)')",
+      "input_shape": [
+        30,
+        4
+      ],
+      "output_shape": [
+        30,
+        4
+      ],
+      "unique_output_values": [
+        0.0,
+        1.0
+      ],
+      "status": "PASS"
+    },
+    {
+      "test": "label_encoding",
+      "original_labels": [
+        "setosa",
+        "versicolor",
+        "virginica",
+        "setosa",
+        "virginica",
+        "versicolor"
+      ],
+      "encoded_labels": [
+        0,
+        1,
+        2,
+        0,
+        2,
+        1
+      ],
+      "classes": [
+        "setosa",
+        "versicolor",
+        "virginica"
+      ],
+      "encoding_map": {
+        "setosa": 0,
+        "versicolor": 1,
+        "virginica": 2
+      },
+      "inverse_transform_matches": true,
+      "status": "PASS"
+    },
+    {
+      "test": "imputation",
+      "ocr_literal": "Imputer(missing_values=0, strategy='mean', noise=0)",
+      "operational_reconstruction": "SimpleImputer(missing_values=0, strategy='mean')",
+      "api_translation": "Imputer (removed sklearn 0.22) \u2192 SimpleImputer",
+      "noise_0_interpretation": "axis=0 (column-wise mean); parameter not accepted by SimpleImputer",
+      "input_shape": [
+        4,
+        3
+      ],
+      "output_shape": [
+        4,
+        3
+      ],
+      "imputed_values": {
+        "(1,0)": 4.0,
+        "(2,1)": 5.0,
+        "(3,2)": 6.0
+      },
+      "expected_col_means": {
+        "col0": 4.0,
+        "col1": 5.0,
+        "col2": 6.0
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "polynomial_features",
+      "degree": 5,
+      "input_shape": [
+        20,
+        2
+      ],
+      "output_shape": [
+        20,
+        21
+      ],
+      "n_input_features": 2,
+      "n_output_features": 21,
+      "expected_n_output_features": 21,
+      "status": "PASS"
+    }
+  ],
+  "ocr_reconstruction_log": [
+    {
+      "literal_ocr_token": "Imputer(missing_values=0, strategy='mean', noise=0)",
+      "interpreted_object": "SimpleImputer(missing_values=0, strategy='mean')",
+      "confidence": "medium",
+      "rationale": "'noise=0' is likely OCR corruption of 'axis=0'; SimpleImputer does not accept axis \u2014 column-wise mean is the default behavior. Imputer class was deprecated in sklearn 0.20 and removed in 0.22; SimpleImputer is the modern replacement.",
+      "implementation_action": "Use SimpleImputer(missing_values=0, strategy='mean')",
+      "unresolved": "false"
+    },
+    {
+      "literal_ocr_token": "Binarizer threshold: '0.92(52)'",
+      "interpreted_object": "Binarizer(threshold=0.5)",
+      "confidence": "low",
+      "rationale": "Threshold text is corrupted; '0.92(52)' cannot be reliably decoded. Using threshold=0.5 as a demonstrable placeholder.",
+      "implementation_action": "Binarizer(threshold=0.5); mark as inferred",
+      "unresolved": "true"
+    },
+    {
+      "literal_ocr_token": "PolynomialFeatures degree=5",
+      "interpreted_object": "PolynomialFeatures(degree=5)",
+      "confidence": "high",
+      "rationale": "Degree=5 appears clearly in OCR text.",
+      "implementation_action": "PolynomialFeatures(degree=5)",
+      "unresolved": "false"
+    },
+    {
+      "literal_ocr_token": "Normalizer (norm not specified)",
+      "interpreted_object": "Normalizer(norm='l2')",
+      "confidence": "high",
+      "rationale": "sklearn default norm is 'l2'; source does not override.",
+      "implementation_action": "Normalizer() with default norm='l2'",
+      "unresolved": "false"
+    }
+  ],
+  "confidence_summary": {
+    "directly_readable": [
+      "StandardScaler",
+      "Normalizer",
+      "LabelEncoder",
+      "PolynomialFeatures(degree=5)"
+    ],
+    "high_confidence_inferred": [
+      "Normalizer(norm='l2') default"
+    ],
+    "medium_confidence_inferred": [
+      "SimpleImputer replacing Imputer",
+      "noise=0 \u2192 axis=0 interpretation"
+    ],
+    "unresolved": [
+      "Binarizer threshold (OCR: '0.92(52)')"
+    ]
+  },
+  "summary": {
+    "total_tests": 6,
+    "passed": 6,
+    "failed": 0
+  }
+}

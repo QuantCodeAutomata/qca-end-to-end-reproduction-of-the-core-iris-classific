@@ -1,0 +1,175 @@
+{
+  "block_results": {
+    "classification_metrics": {
+      "block": "classification_metrics",
+      "estimator": "KNeighborsClassifier(n_neighbors=5)",
+      "dataset": "Iris",
+      "accuracy_score": 0.9736842105263158,
+      "classifier_score": 0.9736842105263158,
+      "scores_agree": true,
+      "classification_report": "              precision    recall  f1-score   support\n\n      setosa       1.00      1.00      1.00        16\n  versicolor       0.92      1.00      0.96        11\n   virginica       1.00      0.91      0.95        11\n\n    accuracy                           0.97        38\n   macro avg       0.97      0.97      0.97        38\nweighted avg       0.98      0.97      0.97        38\n",
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          0
+        ],
+        [
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          1,
+          10
+        ]
+      ],
+      "status": "PASS"
+    },
+    "regression_metrics": {
+      "block": "regression_metrics",
+      "estimator": "LinearRegression",
+      "dataset": "synthetic make_regression",
+      "mae": 16.95909015694123,
+      "mse": 467.72512652029786,
+      "r2": 0.9766873226575835,
+      "status": "PASS"
+    },
+    "clustering_metrics": {
+      "block": "clustering_metrics",
+      "estimator": "KMeans(n_clusters=3)",
+      "dataset": "Iris",
+      "adjusted_rand_score": 0.7302382722834697,
+      "homogeneity_score": 0.7514854021988339,
+      "v_measure_score": 0.7581756800057786,
+      "note": "True labels used only for external evaluation, not for fitting.",
+      "status": "PASS"
+    },
+    "cross_validation": {
+      "block": "cross_validation",
+      "estimator": "KNeighborsClassifier(n_neighbors=5)",
+      "dataset": "Iris",
+      "cv": 5,
+      "cv_provenance": "inferred (OCR text corrupted); cv=5 is sklearn default",
+      "fold_scores": [
+        0.9666666666666667,
+        0.9666666666666667,
+        0.9333333333333333,
+        0.9333333333333333,
+        1.0
+      ],
+      "mean_score": 0.96,
+      "std_score": 0.024944382578492935,
+      "status": "PASS"
+    },
+    "grid_search": {
+      "block": "grid_search",
+      "estimator": "KNeighborsClassifier",
+      "dataset": "Iris",
+      "param_grid": {
+        "n_neighbors": [
+          3,
+          5,
+          7,
+          9,
+          11
+        ]
+      },
+      "param_grid_provenance": "reconstructed (OCR source not recoverable)",
+      "best_params": {
+        "n_neighbors": 11
+      },
+      "best_cv_score": 0.9557312252964426,
+      "best_estimator_test_score": 1.0,
+      "status": "PASS"
+    },
+    "randomized_search": {
+      "block": "randomized_search",
+      "estimator": "KNeighborsClassifier",
+      "dataset": "Iris",
+      "n_iter": 8,
+      "random_state": 5,
+      "param_distributions": {
+        "n_neighbors": "range(1, 21)"
+      },
+      "param_distributions_provenance": "reconstructed (OCR source not recoverable)",
+      "best_params": {
+        "n_neighbors": 11
+      },
+      "best_cv_score": 0.9557312252964426,
+      "best_estimator_test_score": 1.0,
+      "status": "PASS"
+    }
+  },
+  "ocr_reconstruction_log": [
+    {
+      "literal_ocr_token": "classification_reports",
+      "interpreted_object": "classification_report",
+      "confidence": "high",
+      "rationale": "Trailing 's' is OCR artifact; standard sklearn function."
+    },
+    {
+      "literal_ocr_token": "confusion_metric",
+      "interpreted_object": "confusion_matrix",
+      "confidence": "high",
+      "rationale": "'metric' \u2192 'matrix'; common OCR substitution."
+    },
+    {
+      "literal_ocr_token": "GridSearch(X",
+      "interpreted_object": "GridSearchCV",
+      "confidence": "high",
+      "rationale": "Truncated token; 'CV' suffix standard for sklearn search."
+    },
+    {
+      "literal_ocr_token": "RandomizedSearch(X",
+      "interpreted_object": "RandomizedSearchCV",
+      "confidence": "high",
+      "rationale": "Truncated token; 'CV' suffix standard for sklearn search."
+    },
+    {
+      "literal_ocr_token": "n_iter=8",
+      "interpreted_object": "n_iter=8",
+      "confidence": "high",
+      "rationale": "Directly readable from source."
+    },
+    {
+      "literal_ocr_token": "random_state=5",
+      "interpreted_object": "random_state=5",
+      "confidence": "high",
+      "rationale": "Directly readable from source."
+    },
+    {
+      "literal_ocr_token": "cv argument (corrupted)",
+      "interpreted_object": "cv=5",
+      "confidence": "medium",
+      "rationale": "cv=5 is the sklearn default and most common choice; source text corrupted."
+    },
+    {
+      "literal_ocr_token": "parameter grid (corrupted)",
+      "interpreted_object": "{'n_neighbors': [3, 5, 7, 9, 11]}",
+      "confidence": "medium",
+      "rationale": "Search space reconstructed for KNN; source grid not recoverable."
+    }
+  ],
+  "summary": {
+    "total_blocks": 6,
+    "passed": 6,
+    "failed": 0
+  },
+  "discrepancy_report": {
+    "directly_readable": [
+      "n_iter=8 (RandomizedSearchCV)",
+      "random_state=5 (RandomizedSearchCV)",
+      "classification_report",
+      "confusion_matrix",
+      "GridSearchCV",
+      "RandomizedSearchCV"
+    ],
+    "inferred_for_operational_completeness": [
+      "cv=5 (cross-validation folds)",
+      "param_grid for GridSearchCV",
+      "param_distributions for RandomizedSearchCV"
+    ]
+  }
+}

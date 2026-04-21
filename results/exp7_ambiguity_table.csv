@@ -1,0 +1,24 @@
+source_snippet,normalized_token,likely_intended_object,object_type,confidence,rationale,implementation_action,unresolved
+allearn,sklearn,sklearn (package),module,high,Single-character OCR corruption of 'sklearn'; canonical import.,import sklearn,false
+train_best_split,train_test_split,sklearn.model_selection.train_test_split,function,high,'best' is OCR corruption of 'test'; standard split function.,from sklearn.model_selection import train_test_split,false
+X_best,X_test,X_test (variable),variable,high,Consistent with train_best_split → train_test_split mapping.,"X_train, X_test, y_train, y_test = train_test_split(...)",false
+y_best,y_test,y_test (variable),variable,high,Consistent with X_best → X_test mapping.,"X_train, X_test, y_train, y_test = train_test_split(...)",false
+datasets (add_iris),datasets.load_iris(),sklearn.datasets.load_iris,function,high,'add_iris' is OCR corruption of 'load_iris'; standard Iris loader.,from sklearn.datasets import load_iris; iris = load_iris(),false
+KNN classifier token (corrupted),KNeighborsClassifier,sklearn.neighbors.KNeighborsClassifier(n_neighbors=5),class,high,n_neighbors=5 clearly readable; standard KNN classifier.,KNeighborsClassifier(n_neighbors=5),false
+random_state=32,random_state=32,random_state parameter,parameter,high,Directly readable from source.,"train_test_split(..., random_state=32)",false
+test_size (not specified),test_size=default,test_size parameter,parameter,medium,Source does not specify test_size; sklearn 1.5.1 default is 0.25. Omitted to rely on version default.,Omit test_size; document sklearn version default,false
+predict.preba,predict_proba,estimator.predict_proba,function,medium,OCR corruption; 'preba' → 'proba'. SVC requires probability=True; source mentions it generically.,Conditional; document SVC probability requirement,false
+GaussianBB,GaussianNB,sklearn.naive_bayes.GaussianNB,class,high,'BB' is OCR corruption of 'NB' (Naive Bayes).,from sklearn.naive_bayes import GaussianNB,false
+classification_reports,classification_report,sklearn.metrics.classification_report,function,high,Trailing 's' is OCR artifact.,from sklearn.metrics import classification_report,false
+confusion_metric,confusion_matrix,sklearn.metrics.confusion_matrix,function,high,'metric' → 'matrix'; common OCR substitution.,from sklearn.metrics import confusion_matrix,false
+GridSearch(X,GridSearchCV,sklearn.model_selection.GridSearchCV,class,high,Truncated token; 'CV' suffix standard for sklearn search.,from sklearn.model_selection import GridSearchCV,false
+RandomizedSearch(X,RandomizedSearchCV,sklearn.model_selection.RandomizedSearchCV,class,high,Truncated token; 'CV' suffix standard for sklearn search.,from sklearn.model_selection import RandomizedSearchCV,false
+"Imputer(missing_values=0, strategy='mean', noise=0)","SimpleImputer(missing_values=0, strategy='mean')",sklearn.impute.SimpleImputer,class,medium,Imputer removed in sklearn 0.22; SimpleImputer is the replacement. 'noise=0' interpreted as 'axis=0' (OCR corruption); not a valid SimpleImputer parameter — column-wise mean is the default.,"SimpleImputer(missing_values=0, strategy='mean')",false
+Binarizer threshold: '0.92(52)',Binarizer(threshold=0.5),sklearn.preprocessing.Binarizer,class,low,Threshold text is corrupted; '0.92(52)' cannot be reliably decoded. Using threshold=0.5 as a demonstrable placeholder.,Binarizer(threshold=0.5); mark as inferred,true
+"PCA(n, components=8, 95)",PCA(n_components=0.95) or PCA(n_components=8),sklearn.decomposition.PCA,class,medium,"OCR text is corrupted; '8, 95' could mean n_components=8 or n_components=0.95. Both interpretations implemented.",Run both; primary=PCA(n_components=0.95),true
+"KMeans(n_clusters=5, random_state=8)","KMeans(n_clusters=5, random_state=8)",sklearn.cluster.KMeans,class,high,Both parameters appear clearly in OCR text.,"KMeans(n_clusters=5, random_state=8, n_init='auto')",false
+cv argument (corrupted),cv=5,cv parameter,parameter,medium,cv=5 is the sklearn default and most common choice.,cv=5; log as inferred,false
+n_iter=8,n_iter=8,n_iter parameter (RandomizedSearchCV),parameter,high,Directly readable from source.,"RandomizedSearchCV(..., n_iter=8, ...)",false
+random_state=5,random_state=5,random_state parameter (RandomizedSearchCV),parameter,high,Directly readable from source.,"RandomizedSearchCV(..., random_state=5)",false
+PolynomialFeatures degree=5,PolynomialFeatures(degree=5),sklearn.preprocessing.PolynomialFeatures,class,high,Degree=5 appears clearly in OCR text.,PolynomialFeatures(degree=5),false
+"synthetic matrix shape (18, 52)","(18, 52)",X.shape,variable,high,Shape appears clearly in OCR text.,"np.random.default_rng(seed).standard_normal((18, 52))",false

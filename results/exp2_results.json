@@ -1,0 +1,79 @@
+{
+  "dataset_spec": {
+    "n_samples": 18,
+    "n_features": 52,
+    "random_seed": 42,
+    "distribution": "standard_normal",
+    "n_classes_for_classification": 3,
+    "note": "Shape (18,52) from OCR source with high confidence"
+  },
+  "test_results": [
+    {
+      "operation": "StandardScaler.fit_transform",
+      "input_shape": [
+        18,
+        52
+      ],
+      "output_shape": [
+        18,
+        52
+      ],
+      "status": "PASS",
+      "note": "Row count preserved; dtype float64"
+    },
+    {
+      "operation": "KNeighborsClassifier.fit+predict",
+      "input_shape": [
+        18,
+        52
+      ],
+      "output_shape": [
+        18
+      ],
+      "status": "PASS",
+      "note": "Predicted 18 labels"
+    },
+    {
+      "operation": "LinearRegression.fit+predict",
+      "input_shape": [
+        18,
+        52
+      ],
+      "output_shape": [
+        18
+      ],
+      "status": "PASS",
+      "note": "Predicted 18 continuous values"
+    },
+    {
+      "operation": "PCA(n_components=5).fit_transform",
+      "input_shape": [
+        18,
+        52
+      ],
+      "output_shape": [
+        18,
+        5
+      ],
+      "status": "PASS",
+      "note": "Explained variance ratio sum: 0.5299"
+    },
+    {
+      "operation": "KMeans(n_clusters=3).fit_predict",
+      "input_shape": [
+        18,
+        52
+      ],
+      "output_shape": [
+        18
+      ],
+      "status": "PASS",
+      "note": "Unique clusters: 3"
+    }
+  ],
+  "summary": {
+    "total_tests": 5,
+    "passed": 5,
+    "failed": 0
+  }
+}

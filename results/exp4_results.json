@@ -1,0 +1,93 @@
+{
+  "block_results": {
+    "knn_classification": {
+      "estimator": "KNeighborsClassifier",
+      "task": "classification",
+      "dataset": "Iris",
+      "params": {
+        "n_neighbors": 5
+      },
+      "n_train": 112,
+      "n_test": 38,
+      "accuracy": 0.9736842105263158,
+      "classification_report": "              precision    recall  f1-score   support\n\n      setosa       1.00      1.00      1.00        16\n  versicolor       0.92      1.00      0.96        11\n   virginica       1.00      0.91      0.95        11\n\n    accuracy                           0.97        38\n   macro avg       0.97      0.97      0.97        38\nweighted avg       0.98      0.97      0.97        38\n",
+      "status": "PASS"
+    },
+    "svc_classification": {
+      "estimator": "SVC",
+      "task": "classification",
+      "dataset": "Iris",
+      "params": {
+        "kernel": "linear",
+        "probability": false
+      },
+      "probability_note": "probability=False (default); source mentions predict_proba generically but SVC requires probability=True to enable it \u2014 omitted here.",
+      "n_train": 112,
+      "n_test": 38,
+      "accuracy": 0.9736842105263158,
+      "classification_report": "              precision    recall  f1-score   support\n\n      setosa       1.00      1.00      1.00        13\n  versicolor       1.00      0.94      0.97        16\n   virginica       0.90      1.00      0.95         9\n\n    accuracy                           0.97        38\n   macro avg       0.97      0.98      0.97        38\nweighted avg       0.98      0.97      0.97        38\n",
+      "status": "PASS"
+    },
+    "gaussiannb_classification": {
+      "estimator": "GaussianNB",
+      "ocr_source": "GaussianBB",
+      "task": "classification",
+      "dataset": "Iris",
+      "params": {},
+      "n_train": 112,
+      "n_test": 38,
+      "accuracy": 1.0,
+      "classification_report": "              precision    recall  f1-score   support\n\n      setosa       1.00      1.00      1.00        13\n  versicolor       1.00      1.00      1.00        16\n   virginica       1.00      1.00      1.00         9\n\n    accuracy                           1.00        38\n   macro avg       1.00      1.00      1.00        38\nweighted avg       1.00      1.00      1.00        38\n",
+      "status": "PASS"
+    },
+    "linear_regression": {
+      "estimator": "LinearRegression",
+      "task": "regression",
+      "dataset": "synthetic (make_regression, n_samples=200, n_features=10)",
+      "params": {},
+      "n_train": 150,
+      "n_test": 50,
+      "mae": 16.95909015694123,
+      "mse": 467.72512652029786,
+      "r2": 0.9766873226575835,
+      "status": "PASS"
+    }
+  },
+  "ocr_mapping_log": [
+    {
+      "literal_ocr_token": "KNN classifier token (corrupted)",
+      "interpreted_object": "KNeighborsClassifier(n_neighbors=5)",
+      "confidence": "high",
+      "rationale": "n_neighbors=5 clearly readable; standard KNN classifier."
+    },
+    {
+      "literal_ocr_token": "SVM with linear kernel",
+      "interpreted_object": "SVC(kernel='linear')",
+      "confidence": "high",
+      "rationale": "kernel='linear' directly readable from source."
+    },
+    {
+      "literal_ocr_token": "GaussianBB",
+      "interpreted_object": "GaussianNB",
+      "confidence": "high",
+      "rationale": "'BB' is OCR corruption of 'NB' (Naive Bayes)."
+    },
+    {
+      "literal_ocr_token": "linear regression",
+      "interpreted_object": "LinearRegression",
+      "confidence": "high",
+      "rationale": "Standard sklearn linear regression class."
+    },
+    {
+      "literal_ocr_token": "predict_preba (generic mention)",
+      "interpreted_object": "predict_proba (conditional)",
+      "confidence": "medium",
+      "rationale": "SVC requires probability=True for predict_proba; source only mentions it generically. Probability validation is conditional and documented."
+    }
+  ],
+  "summary": {
+    "total_blocks": 4,
+    "passed": 4,
+    "failed": 0
+  }
+}

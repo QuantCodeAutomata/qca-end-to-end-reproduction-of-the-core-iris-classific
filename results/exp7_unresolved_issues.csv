@@ -1,0 +1,6 @@
+item,ocr_text,status,notes
+Binarizer threshold,0.92(52),unresolved,Cannot reliably decode; using 0.5 as placeholder.
+PCA parameter list,"PCA(n, components=8, 95)",unresolved,Two interpretations implemented; primary is n_components=0.95.
+Cross-validation fold count,cv argument (corrupted),inferred,cv=5 used as sklearn default; source text not recoverable.
+GridSearchCV parameter grid,parameter grid (corrupted),inferred,"{'n_neighbors': [3,5,7,9,11]} used as operational reconstruction."
+RandomizedSearchCV parameter distributions,parameter distributions (corrupted),inferred,"{'n_neighbors': range(1,21)} used as operational reconstruction."

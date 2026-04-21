@@ -1,0 +1,9 @@
+literal_ocr_token,interpreted_object,confidence,implementation_decision
+allearn,sklearn,high,Single-character OCR corruption of 'sklearn'; standard import alias.
+train_best_split,train_test_split,high,'best' is OCR corruption of 'test'; canonical sklearn split function.
+X_best,X_test,high,'best' → 'test'; consistent with train_best_split mapping.
+y_best,y_test,high,'best' → 'test'; consistent with X_best mapping.
+datasets (add_iris),datasets.load_iris(),high,'add_iris' is OCR corruption of 'load_iris'; standard Iris loader.
+KNN classifier token (corrupted),KNeighborsClassifier(n_neighbors=5),high,n_neighbors=5 appears high-confidence in source; standard KNN.
+random_state=32,random_state=32,high,Directly readable from source; used as-is.
+test_size (not specified),test_size=default (0.25 in sklearn 1.5.1),medium,"Source does not specify test_size; omitted to rely on sklearn default. In sklearn 1.5.1 the default is 0.25, yielding 112 train / 38 test samples."

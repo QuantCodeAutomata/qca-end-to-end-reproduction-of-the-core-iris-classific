@@ -1,0 +1,20 @@
+{
+  "accuracy_via_score": 0.9736842105263158,
+  "accuracy_via_metric": 0.9736842105263158,
+  "split_settings": {
+    "random_state": 32,
+    "test_size": "default (0.25)",
+    "n_train": 112,
+    "n_test": 38
+  },
+  "model_params": {
+    "n_neighbors": 5
+  },
+  "environment": {
+    "python_version": "3.12.13",
+    "sklearn_version": "1.5.1",
+    "numpy_version": "1.26.4",
+    "pandas_version": "2.2.2",
+    "platform": "Linux-6.6.126.1-1.azl3-x86_64-with-glibc2.41"
+  }
+}

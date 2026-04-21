@@ -1,0 +1,11 @@
+object,replaces,exists_in_1_5_1,deprecated,replacement_required,notes
+sklearn.impute.SimpleImputer,sklearn.preprocessing.Imputer (removed 0.22),true,false,true,Imputer removed; SimpleImputer is the modern API.
+train_test_split default test_size,N/A,true,false,false,Default is 0.25 in sklearn 1.5.1; was 0.25 since 0.20.
+KMeans n_init default,N/A,true,false,false,"Default changed from 10 to 'warn' in 1.2, then to 'auto' in 1.4. Using n_init='auto' explicitly to avoid version-dependent warnings."
+SVC probability support,N/A,true,false,false,SVC requires probability=True to enable predict_proba; default is False.
+PCA n_components syntax,N/A,true,false,false,Both float (variance threshold) and int (component count) are valid. OCR source is ambiguous; both interpretations implemented.
+sklearn.preprocessing.StandardScaler,N/A,true,false,false,Stable API; no changes relevant to this workflow.
+sklearn.preprocessing.Normalizer,N/A,true,false,false,Stable API.
+sklearn.preprocessing.Binarizer,N/A,true,false,false,Stable API; threshold parameter is ambiguous in OCR source.
+sklearn.preprocessing.LabelEncoder,N/A,true,false,false,Stable API.
+sklearn.preprocessing.PolynomialFeatures,N/A,true,false,false,Stable API; degree=5 from OCR source.
